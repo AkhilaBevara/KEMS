@@ -19,9 +19,10 @@ const seedData = async () => {
     ]);
 
     const admin = await User.create({
-      name: 'Principal - KERALA E.M SCHOOL',
-      email: 'admin@oakridge.edu',
-      password: 'Password123!',
+      name: 'Akhila Bevara (Admin)',
+      username: 'AkhilaBevara',
+      email: 'KeralaEnglishSchool2012@gmail.com',
+      password: 'Y24CS031',
       role: 'admin',
       phone: '+91 91772 99735',
     });

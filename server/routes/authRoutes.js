@@ -20,7 +20,6 @@ router.post(
 router.post(
   '/login',
   [
-    body('email').isEmail().withMessage('Valid email is required'),
     body('password').notEmpty().withMessage('Password is required'),
     validateRequest,
   ],
@@ -31,4 +30,3 @@ router.post('/logout', logout);
 router.get('/me', protect, getMe);
 
 module.exports = router;
-

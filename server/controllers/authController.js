@@ -38,10 +38,14 @@ exports.register = asyncHandler(async (req, res) => {
 });
 
 exports.login = asyncHandler(async (req, res) => {
-  const { email, password } = req.body;
-  const user = await User.findOne({ email }).select('+password');
+  const { email, username, password } = req.body;
+  const identifier = (username || email || '').trim();
+  const user = await User.findOne({
+    $or: [{ email: identifier.toLowerCase() }, { username: identifier }],
+  }).select('+password');
+
   if (!user || !(await user.matchPassword(password))) {
-    throw new ApiError(401, 'Invalid email or password');
+    throw new ApiError(401, 'Invalid username/email or password');
   }
   sendTokenCookie(res, user, 200);
 });
@@ -54,4 +58,3 @@ exports.logout = asyncHandler(async (req, res) => {
 exports.getMe = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: req.user });
 });
-

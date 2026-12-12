@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { GraduationCap } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const Login = () => {
@@ -27,23 +26,25 @@ const Login = () => {
 
   return (
     <div className="flex min-h-[75vh] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
+      <div className="glass-card w-full max-w-md rounded-3xl p-8">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 rounded-xl bg-indigo-50 p-3 text-indigo-600">
-            <GraduationCap className="h-8 w-8" />
-          </div>
-          <h1 className="text-2xl font-bold text-slate-900">KERALA E.M SCHOOL Portal Login</h1>
-          <p className="mt-1 text-sm text-slate-500">Sign in to access Admin or Student portal</p>
+          <img
+            src="/logo.jpg"
+            alt="KERALA E.M SCHOOL"
+            className="mb-3 h-16 w-16 rounded-full border border-[#8B1E24]/20 object-cover shadow-md"
+          />
+          <h1 className="text-2xl font-bold text-[#1B2A4A]">KERALA E.M SCHOOL Portal</h1>
+          <p className="mt-1 text-sm text-[#1B2A4A]/60">Sign in with your Admin username or email</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
-            type="email"
+            type="text"
             required
-            placeholder="admin@oakridge.edu"
+            placeholder="Username or Email (e.g. AkhilaBevara)"
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm"
+            className="w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm focus:border-[#8B1E24] focus:outline-none"
           />
           <input
             type="password"
@@ -51,12 +52,12 @@ const Login = () => {
             placeholder="Password"
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm"
+            className="w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm focus:border-[#8B1E24] focus:outline-none"
           />
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="w-full rounded-xl bg-[#8B1E24] py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#70161B] disabled:opacity-50"
           >
             {submitting ? 'Signing in...' : 'Sign In'}
           </button>
